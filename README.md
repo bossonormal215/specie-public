@@ -114,16 +114,24 @@ const payment = await specie.payments.create({
 redirect(payment.pay_url);
 ```
 
-Verify webhooks:
+Verify webhooks. Each delivery carries an `X-Specie-Signature` header in the
+format `t=<unix_seconds>,v1=<hmac_sha256>`, where the signed string is
+`<timestamp>.<raw body>` (HMAC-SHA256, keyed by the endpoint secret). Pass the
+**raw** request body — re-serialising the JSON changes the bytes and the
+signature will not match. Timestamps outside a 300s tolerance are rejected.
 
 ```ts
 import { constructEvent } from "@specie/sdk";
 
+// rawBody must be the unparsed request body (string or Buffer).
 const event = constructEvent({
   payload: rawBody,
-  signature: req.headers["specie-signature"],
+  signature: req.headers["x-specie-signature"],
   secret: process.env.SPECIE_WEBHOOK_SECRET!,
+  // toleranceSeconds defaults to 300
 });
+
+// event -> { event, created, data: { id, status, amount, tx_hash, ... } }
 ```
 
 ## Widget
