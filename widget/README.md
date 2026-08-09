@@ -1,13 +1,13 @@
-# @specie/widget
+# @speciehq/widget
 
 Embeddable USDC checkout for [Arc](https://docs.arc.io).
 
 ```bash
-npm install @specie/widget
+npm install @speciehq/widget
 ```
 
 ```tsx
-import { SpecieCheckout } from "@specie/widget";
+import { SpecieCheckout } from "@speciehq/widget";
 
 <SpecieCheckout
   paymentId={payment.id}

@@ -139,7 +139,7 @@ const event = constructEvent({
 Drop the checkout into any React app:
 
 ```tsx
-import { SpecieCheckout } from "@specie/widget";
+import { SpecieCheckout } from "@speciehq/widget";
 
 <SpecieCheckout paymentId={paymentId} onSuccess={(p) => console.log("paid", p)} />;
 ```
