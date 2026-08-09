@@ -1,22 +1,48 @@
 {
-  "name": "@specie/sdk",
+  "name": "@speciehq/sdk",
   "version": "0.1.0",
   "description": "Server-side SDK for Specie — accept USDC payments on Arc",
   "license": "MIT",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
   },
-  "files": ["src", "README.md"],
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bossonormal215/specie-public.git",
+    "directory": "sdk"
+  },
+  "homepage": "https://specie.site/docs/sdk",
   "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --target node18",
+    "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types \"src/**/*.test.ts\""
   },
-  "keywords": ["arc", "usdc", "payments", "stablecoin", "checkout"],
+  "keywords": ["arc", "usdc", "payments", "stablecoin", "checkout", "circle", "cctp"],
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "@types/node": "^20",
+    "tsup": "^8",
     "typescript": "^5"
   }
 }

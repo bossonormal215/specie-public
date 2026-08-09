@@ -22,7 +22,7 @@ Creating a payment requires the secret API key. A widget that accepted an amount
 would either need that key in the browser — where anyone could read it and issue
 payments against your account — or let the payer choose what to pay.
 
-So your server creates the payment with `@specie/sdk` and passes the
+So your server creates the payment with `@speciehq/sdk` and passes the
 resulting `id` to the widget. The amount is fixed server-side and the payer
 cannot alter it. This is the same split as Stripe's PaymentIntent.
 

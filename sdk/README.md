@@ -1,17 +1,17 @@
-# @specie/sdk
+# @speciehq/sdk
 
 Accept USDC payments on [Arc](https://docs.arc.io) from your server.
 
 No dependencies. Node 20+.
 
 ```bash
-npm install @specie/sdk
+npm install @speciehq/sdk
 ```
 
 ## Create a payment
 
 ```ts
-import { Specie } from "@specie/sdk";
+import { Specie } from "@speciehq/sdk";
 
 const specie = new Specie({
   apiKey: process.env.SPECIE_API_KEY!,
@@ -55,7 +55,7 @@ The amount is derived — 30.00 — so the breakdown a customer reads always mat
 ## Verify a webhook
 
 ```ts
-import { constructEvent } from "@specie/sdk";
+import { constructEvent } from "@speciehq/sdk";
 
 app.post("/webhooks/specie", express.raw({ type: "application/json" }), (req, res) => {
   let event;

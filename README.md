@@ -100,7 +100,7 @@ Source:
 Create a payment on your server and redirect the customer to the checkout:
 
 ```ts
-import { Specie } from "@specie/sdk";
+import { Specie } from "@speciehq/sdk";
 
 const specie = new Specie({ apiKey: process.env.SPECIE_API_KEY! });
 
@@ -121,7 +121,7 @@ format `t=<unix_seconds>,v1=<hmac_sha256>`, where the signed string is
 signature will not match. Timestamps outside a 300s tolerance are rejected.
 
 ```ts
-import { constructEvent } from "@specie/sdk";
+import { constructEvent } from "@speciehq/sdk";
 
 // rawBody must be the unparsed request body (string or Buffer).
 const event = constructEvent({
